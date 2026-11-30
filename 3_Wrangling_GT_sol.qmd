@@ -1,6 +1,9 @@
 ---
 title: "Practical 3: Data Wrangling + great tables"
 from: markdown+emoji
+format:
+  html:
+    toc: true
 execute: 
   include: true
   echo: true
