@@ -104,17 +104,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <style>
-div.callout-challenge.callout {
-  border-left-color: firebrick;
-}
-div.callout-challenge.callout-style-default > .callout-header {
-  background-color: rgb(from firebrick r g b / 13%);
-}
-div.callout-challenge .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-challenge.callout-style-default .callout-icon::before, div.callout-challenge.callout-titled .callout-icon::before {
-  content: '🛠️';
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: pink;
 }
@@ -124,6 +113,17 @@ div.callout-question.callout-style-default > .callout-header {
 div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
   content: '🧠';
+  background-image: none;
+}
+div.callout-challenge.callout {
+  border-left-color: firebrick;
+}
+div.callout-challenge.callout-style-default > .callout-header {
+  background-color: rgb(from firebrick r g b / 13%);
+}
+div.callout-challenge .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-challenge.callout-style-default .callout-icon::before, div.callout-challenge.callout-titled .callout-icon::before {
+  content: '🛠️';
   background-image: none;
 }
 </style>
@@ -176,6 +176,14 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
     <a class="dropdown-item" href="./4_Wrangling_joins.html">
  <span class="dropdown-text">Practical 4: Data Wrangling + joins</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./5_Pivots_GT.html">
+ <span class="dropdown-text">Practical 5: Pivots + great tables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./6_Quarto.html">
+ <span class="dropdown-text">Practical 6: Producing reports with Quarto</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -194,6 +202,10 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
         <li>
     <a class="dropdown-item" href="./3_Wrangling_GT_sol.html">
  <span class="dropdown-text">Practical 3: Data Wrangling + great tables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./4_Wrangling_joins_sol.html">
+ <span class="dropdown-text">Practical 4: Data Wrangling + joins</span></a>
   </li>  
     </ul>
   </li>
@@ -306,13 +318,13 @@ Note
 <p>Before you begin your peer-programming session, please, start the new Jupyter notebook environment in your terminal using the command you learned in Module 1 of the course.</p>
 <pre><code>uv run jupyter lab</code></pre>
 <p>Create a new notebook and add a text cell atop your document for this practical session. Add a header <code># Data Visualization and wrangling</code>. Then add a code cell and place the following code there.</p>
-<div id="217ae1b0" class="cell" data-execution_count="1">
+<div id="750e9491" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars.selectors <span class="im">as</span> cs</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> <span class="op">*</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Then import the datasets for this practical. Add another code cell below (using the key ‘B’) and paste the following code. This will import two datasets we will be using in the session: <a href="./Utrecht.html">Utrecht</a> and <a href="./KingsCounty.html">King’s County</a>.</p>
-<div id="cb0358c0" class="cell" data-execution_count="2">
+<div id="64a432f3" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#ut = pl.read_csv("https://bit.ly/data24utrecht", try_parse_dates=True)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#kc = pl.read_csv('https://bit.ly/data24kingscounty', try_parse_dates=True)</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ut <span class="op">=</span> pl.read_csv(<span class="st">"https://raw.githubusercontent.com/lindahartman/LUDataLiteracy/refs/heads/main/data/utrecht_2025.csv"</span>, try_parse_dates<span class="op">=</span><span class="va">True</span>)</span>
@@ -339,7 +351,7 @@ Challenge
 <p>What is the average garden size for the houses in the Utrecht dataset? What is the median distance from the train station?</p>
 </div>
 </div>
-<div id="2fe53704" class="cell" data-execution_count="3">
+<div id="b1bddec8" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -667,7 +679,7 @@ Challenge
 <span class="emoji" data-emoji="bulb">💡</span> You can pass the data to <code>plotnine</code> using the <code>.pipe()</code> method.</div>
 </div>
 </div>
-<div id="91220555" class="cell" data-execution_count="4">
+<div id="1641b5e2" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -702,7 +714,7 @@ Challenge
 <p>Do the outliers you identified in the previous plot also stand out in the relationship between house area and asking price? Do these outliers correspond to newer or older houses? Are they located close to one another? What are their 4-digit zip codes?</p>
 </div>
 </div>
-<div id="d94d768d" class="cell" data-execution_count="5">
+<div id="5ce69056" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -792,7 +804,7 @@ Challenge
 <p>Create a small dataset that includes only houses from the zip codes identified in the previous challenge. Show the street name, house size, lot area, build year, energy class, and asking price. How many houses are in your dataset? Arrange the observations by the year the houses were built. On which street is the oldest of these houses located?</p>
 </div>
 </div>
-<div id="200d9bfe" class="cell" data-execution_count="6">
+<div id="41441514" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -894,7 +906,7 @@ Within that zip code, what is the street name of the house closest to the train 
 <span class="emoji" data-emoji="bulb">💡</span> You can count unique values using <code>n_unique()</code> and find the minimum value with <code>min()</code></div>
 </div>
 </div>
-<div id="c261164c" class="cell" data-execution_count="7">
+<div id="3d3c433f" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -951,7 +963,7 @@ Within that zip code, what is the street name of the house closest to the train 
 <td>3</td>
 </tr>
 <tr class="odd">
-<td>3512</td>
+<td>3524</td>
 <td>2</td>
 </tr>
 <tr class="even">
@@ -959,23 +971,23 @@ Within that zip code, what is the street name of the house closest to the train 
 <td>…</td>
 </tr>
 <tr class="odd">
-<td>3513</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>3527</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>3532</td>
-<td>1</td>
-</tr>
-<tr class="even">
 <td>3584</td>
 <td>1</td>
 </tr>
+<tr class="even">
+<td>3513</td>
+<td>1</td>
+</tr>
 <tr class="odd">
-<td>3572</td>
+<td>3533</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>3511</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3527</td>
 <td>1</td>
 </tr>
 </tbody>
@@ -1045,7 +1057,7 @@ Challenge
 <span class="emoji" data-emoji="bulb">💡</span> The whole-number division in Python is written as <code>//</code></div>
 </div>
 </div>
-<div id="1efcd10e" class="cell" data-execution_count="8">
+<div id="91218c29" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -1084,7 +1096,7 @@ Challenge
 <span class="emoji" data-emoji="bulb">💡</span> You can extract the ISO week number from the date using the <code>.dt.week()</code> method</div>
 </div>
 </div>
-<div id="31b93944" class="cell" data-execution_count="9">
+<div id="6fedeb1f" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -1123,7 +1135,7 @@ Challenge
 <span class="emoji" data-emoji="bulb">💡</span> You can calculate the proportion using <code>.over()</code> clause</div>
 </div>
 </div>
-<div id="159add4d" class="cell" data-execution_count="10">
+<div id="1cef3756" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -1263,7 +1275,7 @@ Plot the distribution of asking price per square meter. What do the top three mo
 <span class="emoji" data-emoji="bulb">💡</span> You can see the house on Google Street View if you search Google Maps using <code>x_coor</code>, <code>y_coor</code>.</div>
 </div>
 </div>
-<div id="54d44cbc" class="cell" data-execution_count="11">
+<div id="9fb27a42" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -2008,7 +2020,7 @@ Challenge
 <span class="emoji" data-emoji="bulb">💡</span> Use a bar chart to visualize the counts and flip the coordinates to make the labels easier to read. Research the difference between a bar chart and a column plot in Plotnine. Investigate how to use the <code>reorder()</code> function in Plotnine and see if you can improve your plot with it.</div>
 </div>
 </div>
-<div id="a8f7be88" class="cell" data-execution_count="12">
+<div id="f94447d4" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -2058,7 +2070,7 @@ Challenge
 <p>How many houses changed owners more than once? What is the maximum number of times a house was sold? Where is this house located? How much profit was made by flipping it?</p>
 </div>
 </div>
-<div id="c21a58d2" class="cell" data-execution_count="13">
+<div id="8eb66439" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>(</span>
@@ -2103,7 +2115,7 @@ Challenge
 <td>3</td>
 </tr>
 <tr class="even">
-<td>3883800011</td>
+<td>1036400200</td>
 <td>2</td>
 </tr>
 <tr class="odd">
@@ -2111,11 +2123,11 @@ Challenge
 <td>2</td>
 </tr>
 <tr class="even">
-<td>722039087</td>
+<td>2892700041</td>
 <td>2</td>
 </tr>
 <tr class="odd">
-<td>8910500150</td>
+<td>1423049019</td>
 <td>2</td>
 </tr>
 <tr class="even">
@@ -2123,23 +2135,23 @@ Challenge
 <td>…</td>
 </tr>
 <tr class="odd">
-<td>2767602141</td>
-<td>2</td>
-</tr>
-<tr class="even">
-<td>4443800385</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>5282200015</td>
-<td>2</td>
-</tr>
-<tr class="even">
 <td>9250900104</td>
 <td>2</td>
 </tr>
+<tr class="even">
+<td>6117501820</td>
+<td>2</td>
+</tr>
 <tr class="odd">
-<td>1139600270</td>
+<td>3523069060</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>8645530010</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>9828200460</td>
 <td>2</td>
 </tr>
 </tbody>
@@ -2190,7 +2202,7 @@ Challenge
 <span class="emoji" data-emoji="bulb">💡</span> ou can round dates to the start of each month using <code>dt.month_start()</code>.</div>
 </div>
 </div>
-<div id="4afc1c26" class="cell" data-execution_count="14">
+<div id="f38aef46" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Show solution</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>(</span>
